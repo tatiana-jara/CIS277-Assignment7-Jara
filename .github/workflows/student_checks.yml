@@ -1,0 +1,25 @@
+name: Assignment 7 student checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  student-checks:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile directory demonstration
+        run: g++ -std=c++23 -Wall -Wextra -pedantic main.cpp CampusSort.cpp -o directory_demo
+
+      - name: Run directory demonstration
+        run: ./directory_demo
+
+      - name: Compile student tests
+        run: g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/student_tests.cpp CampusSort.cpp -o student_tests
+
+      - name: Run student tests
+        run: ./student_tests
