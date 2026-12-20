@@ -36,15 +36,25 @@ A C++23-capable GCC compiler and Python 3 are required.
 
 ### Directory Demonstration
 
+Compile:
 ```bash
 g++ -std=c++23 -Wall -Wextra -pedantic main.cpp CampusSort.cpp -o directory_demo
+```
+
+Run:
+```bash
 ./directory_demo
 ```
 
 ### Student Tests
 
+Compile:
 ```bash
 g++ -std=c++23 -Wall -Wextra -pedantic -I. tests/student_tests.cpp CampusSort.cpp -o student_tests
+```
+
+Run:
+```bash
 ./student_tests
 ```
 
@@ -56,7 +66,7 @@ python validate.py
 
 On Windows PowerShell, use `.\directory_demo.exe` and `.\student_tests.exe` to run the compiled programs.
 
-The programs were compiled and executed using GitHub Actions on Ubuntu 24.04. The additional student_checks.yml workflow runs the demonstration and student tests separately from the instructor's public validator.
+The programs were compiled and executed using GitHub Actions on Ubuntu 24.04. The additional `student_checks.yml` workflow runs the demonstration and student tests separately from the instructor's public validator.
 
 ## Test Results
 
